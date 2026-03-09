@@ -1,0 +1,611 @@
+/* =========================================
+   VARIAVEIS GLOBAIS E ESTILOS BASE
+========================================= */
+:root {
+    /* Paleta Cyberpunk / Neon */
+    --bg-dark: #050505;
+    --bg-panel: rgba(10, 10, 15, 0.85);
+    
+    --neon-pink: #ff00ff;
+    --neon-blue: #00f3ff;
+    --neon-green: #39ff14;
+    --neon-purple: #b026ff;
+    
+    --text-primary: #e0e0e0;
+    --text-muted: #888899;
+    
+    /* Fontes */
+    --font-heading: 'Orbitron', sans-serif;
+    --font-body: 'Rajdhani', sans-serif;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: var(--bg-dark);
+    color: var(--text-primary);
+    font-family: var(--font-body);
+    overflow-x: hidden;
+    line-height: 1.6;
+    font-size: 18px;
+}
+
+/* =========================================
+   EFEITOS DE FUNDO
+========================================= */
+.background-grid {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 200vw;
+    height: 200vh;
+    background-image: 
+        linear-gradient(rgba(0, 243, 255, 0.05) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0, 243, 255, 0.05) 1px, transparent 1px);
+    background-size: 40px 40px;
+    z-index: -2;
+    transform: perspective(500px) rotateX(60deg) translateY(-100px) translateZ(-200px);
+    animation: gridMove 20s linear infinite;
+    pointer-events: none;
+}
+
+@keyframes gridMove {
+    0% { transform: perspective(500px) rotateX(60deg) translateY(0) translateZ(-200px); }
+    100% { transform: perspective(500px) rotateX(60deg) translateY(40px) translateZ(-200px); }
+}
+
+.particles {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+    pointer-events: none;
+}
+
+/* =========================================
+   TIPOGRAFIA E TEXTOS NEON
+========================================= */
+h1, h2, h3, .logo {
+    font-family: var(--font-heading);
+    letter-spacing: 2px;
+}
+
+.neon-text-blue {
+    color: #fff;
+    text-shadow: 
+        0 0 5px #fff,
+        0 0 10px #fff,
+        0 0 20px var(--neon-blue),
+        0 0 40px var(--neon-blue),
+        0 0 80px var(--neon-blue);
+}
+
+.neon-text-pink {
+    color: #fff;
+    text-shadow: 
+        0 0 5px #fff,
+        0 0 10px #fff,
+        0 0 20px var(--neon-pink),
+        0 0 40px var(--neon-pink),
+        0 0 80px var(--neon-pink);
+}
+
+/* Título Glitch */
+.glitch-title {
+    font-size: 4rem;
+    position: relative;
+    color: white;
+    font-weight: 900;
+    text-transform: uppercase;
+    margin-bottom: 20px;
+    text-shadow: 0 0 10px rgba(0, 243, 255, 0.8), 0 0 20px rgba(0, 243, 255, 0.5);
+    animation: glitch-anim 5s infinite;
+}
+
+.glitch-title::before, .glitch-title::after {
+    content: attr(data-text);
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: var(--bg-dark);
+}
+
+.glitch-title::before {
+    left: 3px;
+    text-shadow: -2px 0 var(--neon-pink);
+    clip: rect(44px, 450px, 56px, 0);
+    animation: glitch-anim2 5s infinite linear alternate-reverse;
+}
+
+.glitch-title::after {
+    left: -3px;
+    text-shadow: -2px 0 var(--neon-blue);
+    clip: rect(44px, 450px, 56px, 0);
+    animation: glitch-anim3 5s infinite linear alternate-reverse;
+}
+
+@keyframes glitch-anim {
+    0% { transform: skewX(0deg); }
+    5% { transform: skewX(2deg); }
+    10% { transform: skewX(0deg); }
+    15% { transform: skewX(-2deg); }
+    20% { transform: skewX(0deg); }
+    100% { transform: skewX(0deg); }
+}
+
+@keyframes glitch-anim2 {
+    0% { clip: rect(10px, 9999px, 86px, 0); }
+    5% { clip: rect(62px, 9999px, 14px, 0); }
+    10% { clip: rect(31px, 9999px, 8px, 0); }
+    15% { clip: rect(98px, 9999px, 34px, 0); }
+    20% { clip: rect(15px, 9999px, 92px, 0); }
+    25% { clip: rect(10px, 9999px, 86px, 0); }
+    100% { clip: rect(10px, 9999px, 86px, 0); }
+}
+
+@keyframes glitch-anim3 {
+    0% { clip: rect(90px, 9999px, 16px, 0); }
+    5% { clip: rect(22px, 9999px, 64px, 0); }
+    10% { clip: rect(71px, 9999px, 28px, 0); }
+    15% { clip: rect(18px, 9999px, 74px, 0); }
+    20% { clip: rect(85px, 9999px, 12px, 0); }
+    25% { clip: rect(90px, 9999px, 16px, 0); }
+    100% { clip: rect(90px, 9999px, 16px, 0); }
+}
+
+/* =========================================
+   NAVEGAÇÃO
+========================================= */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 50px;
+    background: rgba(5, 5, 5, 0.8);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid rgba(0, 243, 255, 0.2);
+    position: fixed;
+    width: 100%;
+    top: 0;
+    z-index: 100;
+}
+
+.logo {
+    font-size: 1.8rem;
+    font-weight: 900;
+    cursor: pointer;
+}
+
+.nav-links {
+    list-style: none;
+    display: flex;
+    gap: 30px;
+}
+
+.nav-link {
+    color: var(--text-primary);
+    text-decoration: none;
+    font-family: var(--font-heading);
+    font-size: 0.9rem;
+    letter-spacing: 1px;
+    position: relative;
+    transition: 0.3s ease;
+}
+
+.nav-link::after {
+    content: '';
+    position: absolute;
+    width: 0;
+    height: 2px;
+    bottom: -5px;
+    left: 0;
+    background-color: var(--neon-blue);
+    transition: 0.3s ease;
+    box-shadow: 0 0 10px var(--neon-blue);
+}
+
+.nav-link:hover {
+    color: var(--neon-blue);
+    text-shadow: 0 0 5px rgba(0, 243, 255, 0.5);
+}
+
+.nav-link:hover::after {
+    width: 100%;
+}
+
+/* =========================================
+   BOTÕES NEON
+========================================= */
+.btn {
+    padding: 12px 24px;
+    font-family: var(--font-heading);
+    font-size: 1rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+    cursor: pointer;
+    border: none;
+    outline: none;
+    position: relative;
+    border-radius: 4px;
+    background: transparent;
+    transition: all 0.3s ease;
+    text-transform: uppercase;
+}
+
+.btn-solid.neon-btn-pink {
+    background: var(--neon-pink);
+    color: #fff;
+    box-shadow: 0 0 10px var(--neon-pink), 0 0 20px var(--neon-pink), 0 0 40px var(--neon-pink);
+    border: 1px solid transparent;
+}
+
+.btn-solid.neon-btn-pink:hover {
+    background: #fff;
+    color: var(--neon-pink);
+    box-shadow: 0 0 20px var(--neon-pink), 0 0 40px var(--neon-pink), 0 0 80px var(--neon-pink);
+}
+
+.btn-outline.neon-btn-blue {
+    color: var(--neon-blue);
+    border: 2px solid var(--neon-blue);
+    box-shadow: inset 0 0 10px rgba(0, 243, 255, 0.2), 0 0 10px rgba(0, 243, 255, 0.2);
+    text-shadow: 0 0 5px var(--neon-blue);
+}
+
+.btn-outline.neon-btn-blue:hover {
+    background: var(--neon-blue);
+    color: #000;
+    box-shadow: 0 0 10px var(--neon-blue), 0 0 20px var(--neon-blue), 0 0 40px var(--neon-blue);
+    text-shadow: none;
+}
+
+/* =========================================
+   SEÇÃO HERO
+========================================= */
+.hero-section {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 100px 50px;
+    margin-top: 60px;
+    position: relative;
+}
+
+.hero-content {
+    max-width: 600px;
+}
+
+.subtitle {
+    color: var(--neon-green);
+    font-family: var(--font-heading);
+    letter-spacing: 3px;
+    font-size: 0.9rem;
+    margin-bottom: 10px;
+    text-shadow: 0 0 5px rgba(57, 255, 20, 0.5);
+}
+
+.description {
+    font-size: 1.2rem;
+    color: var(--text-muted);
+    margin-bottom: 40px;
+    border-left: 3px solid var(--neon-pink);
+    padding-left: 15px;
+    background: linear-gradient(90deg, rgba(255, 0, 255, 0.1) 0%, transparent 100%);
+    box-shadow: -5px 0 15px rgba(255, 0, 255, 0.1);
+}
+
+.cta-group {
+    display: flex;
+    gap: 20px;
+}
+
+/* Hologram Visuals */
+.hero-visuals {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+}
+
+.hologram-circle {
+    position: relative;
+    width: 400px;
+    height: 400px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.circle-inner, .circle-middle, .circle-outer {
+    position: absolute;
+    border-radius: 50%;
+    border: 2px dashed var(--neon-blue);
+}
+
+.circle-inner {
+    width: 200px;
+    height: 200px;
+    border: 2px solid rgba(0, 243, 255, 0.8);
+    box-shadow: inset 0 0 20px rgba(0, 243, 255, 0.5), 0 0 20px rgba(0, 243, 255, 0.5);
+    animation: rotate 10s linear infinite reverse;
+}
+
+.circle-middle {
+    width: 300px;
+    height: 300px;
+    border: 1px dotted var(--neon-pink);
+    box-shadow: 0 0 15px rgba(255, 0, 255, 0.3);
+    animation: rotate 20s linear infinite;
+}
+
+.circle-outer {
+    width: 400px;
+    height: 400px;
+    border: 1px dashed var(--text-muted);
+    animation: rotate 30s linear infinite reverse;
+}
+
+@keyframes rotate {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+/* =========================================
+   SEÇÃO DE FEATURES / MÓDULOS
+========================================= */
+.features-section {
+    padding: 100px 50px;
+    text-align: center;
+}
+
+.section-title {
+    font-size: 2.5rem;
+    margin-bottom: 60px;
+}
+
+.cards-container {
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+    flex-wrap: wrap;
+}
+
+.neon-card {
+    background: var(--bg-panel);
+    border: 1px solid rgba(255,255,255,0.05);
+    padding: 40px 30px;
+    border-radius: 10px;
+    width: 320px;
+    text-align: left;
+    transition: 0.4s ease;
+    position: relative;
+    overflow: hidden;
+    cursor: pointer;
+}
+
+.neon-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 4px;
+    background: var(--text-muted);
+    transition: 0.4s ease;
+}
+
+.neon-card .card-icon {
+    font-size: 3rem;
+    margin-bottom: 20px;
+    display: inline-block;
+}
+
+.neon-card h3 {
+    font-size: 1.5rem;
+    margin-bottom: 15px;
+    color: var(--text-primary);
+}
+
+.neon-card p {
+    color: var(--text-muted);
+    font-size: 1rem;
+}
+
+/* Cores específicas dos cards */
+.pink-card:hover {
+    box-shadow: 0 10px 30px rgba(255, 0, 255, 0.2);
+    border-color: rgba(255, 0, 255, 0.3);
+    transform: translateY(-10px);
+}
+.pink-card:hover::before { background: var(--neon-pink); box-shadow: 0 0 15px var(--neon-pink); }
+.pink-card:hover h3 { color: var(--neon-pink); text-shadow: 0 0 10px rgba(255,0,255,0.3); }
+
+.blue-card:hover {
+    box-shadow: 0 10px 30px rgba(0, 243, 255, 0.2);
+    border-color: rgba(0, 243, 255, 0.3);
+    transform: translateY(-10px);
+}
+.blue-card:hover::before { background: var(--neon-blue); box-shadow: 0 0 15px var(--neon-blue); }
+.blue-card:hover h3 { color: var(--neon-blue); text-shadow: 0 0 10px rgba(0,243,255,0.3); }
+
+.green-card:hover {
+    box-shadow: 0 10px 30px rgba(57, 255, 20, 0.2);
+    border-color: rgba(57, 255, 20, 0.3);
+    transform: translateY(-10px);
+}
+.green-card:hover::before { background: var(--neon-green); box-shadow: 0 0 15px var(--neon-green); }
+.green-card:hover h3 { color: var(--neon-green); text-shadow: 0 0 10px rgba(57,255,20,0.3); }
+
+/* =========================================
+   FOOTER
+========================================= */
+.footer {
+    padding: 30px 50px;
+    border-top: 1px solid rgba(0, 243, 255, 0.1);
+    background: rgba(5, 5, 5, 0.9);
+    margin-top: 50px;
+}
+
+.footer-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.9rem;
+    color: var(--text-muted);
+}
+
+.status-indicator {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-family: var(--font-heading);
+    color: var(--neon-green);
+    text-shadow: 0 0 5px rgba(57, 255, 20, 0.5);
+}
+
+.pulse {
+    width: 10px;
+    height: 10px;
+    background-color: var(--neon-green);
+    border-radius: 50%;
+    box-shadow: 0 0 10px var(--neon-green);
+    animation: blink 1s infinite;
+}
+
+@keyframes blink {
+    0% { opacity: 1; }
+    50% { opacity: 0.3; }
+    100% { opacity: 1; }
+}
+
+/* =========================================
+   RESPONSIVO
+========================================= */
+@media (max-width: 900px) {
+    .hero-section {
+        flex-direction: column;
+        justify-content: center;
+        text-align: center;
+        gap: 50px;
+        padding: 100px 20px 50px 20px;
+    }
+    
+    .description {
+        border-left: none;
+        border-bottom: 3px solid var(--neon-pink);
+        padding-left: 0;
+        padding-bottom: 15px;
+        background: linear-gradient(180deg, rgba(255, 0, 255, 0.05) 0%, transparent 100%);
+    }
+
+    .cta-group {
+        justify-content: center;
+    }
+    
+    .glitch-title {
+        font-size: 3rem;
+    }
+
+    .hero-visuals {
+        transform: scale(0.8);
+    }
+}
+
+@media (max-width: 768px) {
+    .navbar {
+        flex-direction: column;
+        padding: 15px;
+        gap: 15px;
+    }
+    
+    .login-btn {
+        display: none;
+    }
+    
+    .nav-links {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 15px;
+    }
+    
+    .footer-content {
+        flex-direction: column;
+        gap: 15px;
+        text-align: center;
+    }
+
+    .features-section {
+        padding: 60px 20px;
+    }
+
+    .hero-visuals {
+        transform: scale(0.6);
+    }
+}
+
+@media (max-width: 480px) {
+    body {
+        font-size: 16px;
+    }
+
+    .hero-section {
+        padding: 120px 15px 40px 15px;
+    }
+
+    .glitch-title {
+        font-size: 2rem;
+        /* Ajuste do clip para evitar overflow horizontal do glitch em telas pequenas */
+        animation: glitch-anim 5s infinite;
+    }
+
+    .subtitle {
+        font-size: 0.8rem;
+    }
+
+    .section-title {
+        font-size: 1.8rem;
+    }
+
+    .cards-container {
+        gap: 20px;
+    }
+
+    .neon-card {
+        width: 100%;
+        padding: 30px 20px;
+    }
+
+    .hero-visuals {
+        transform: scale(0.4);
+        margin-top: -50px;
+    }
+
+    .nav-links {
+        gap: 10px;
+    }
+    
+    .nav-link {
+        font-size: 0.8rem;
+    }
+
+    .cta-group {
+        flex-direction: column;
+        gap: 15px;
+        width: 100%;
+    }
+
+    .btn {
+        width: 100%;
+        font-size: 0.9rem;
+    }
+}
